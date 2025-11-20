@@ -14,6 +14,10 @@ See [Telemetry Ingress](#telemetry-ingress)
 
 ## Changelog
 
+#### Schema Release Rel37.20251016
+
+- Advisory was implemented
+
 #### Wiki Update 20241001
 
 - Update to be in line with schema addition
@@ -140,11 +144,12 @@ flowchart LR
     style F stroke:#FFFFFF,color:#000000,fill:#000000,stroke-width:4px,stroke-dasharray: 0
 
     classDef notImplemented stroke:#757575,stroke-width:2px,stroke-dasharray: 2,color:#757575;
-    class B,D,E,G notImplemented;
+    class D,E,G notImplemented;
 
     classDef implemented stroke:#000000;
-    class C,H implemented;
+    class B,C,H implemented;
 ```
+- `amended` messages are an early indication for a Demand Response event. If the event is confirmed, it will start at the specified start time and end at the specified end time. It does not guarantee that the event will take place and can be considered expired if no scheduled event is received by the start time.
 
 - `scheduled` messages are sent when the plans for a partner are ready for retrieval. This happens a few hours before the start of the event. The message contains 4 timestamps:
     
