@@ -5,9 +5,9 @@ Repository for development of public schemas (repo will remain internal only unt
 
 |-|-|
 |---|---|
-| ![json schema](json-schema.png) | The [schema for demandresponse v1.1](Demand-Response-Schema) (release 37) is published at https://schema.hiloenergie.com/json/v1_1/demandresponse.schema.json |
-| ![json schema](json-schema.png) | The [schema for demandresponse v1](Demand-Response-Schema) (release 36) is published at https://schema.hiloenergie.com/json/v1/demandresponse.schema.json |
-| ![cloudevents](cloudevents.png) | The delivery envelope is defined by the CloudEvents 1.0 spec and is published at https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/formats/cloudevents.json |
+| 📝 | The [schema for demandresponse v1.1](Demand-Response-Schema) (release 37) is published at https://schema.hiloenergie.com/json/v1_1/demandresponse.schema.json |
+| 📝 | The [schema for demandresponse v1](Demand-Response-Schema) (release 36) is published at https://schema.hiloenergie.com/json/v1/demandresponse.schema.json |
+| 📝 | The delivery envelope is defined by the CloudEvents 1.0 spec and is published at https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/formats/cloudevents.json |
 
 ## Messaging
 
