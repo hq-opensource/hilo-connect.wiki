@@ -5,7 +5,8 @@ Repository for development of public schemas (repo will remain internal only unt
 
 |-|-|
 |---|---|
-| ![json schema](json-schema.png) | The [schema for demandresponse v1](Demand-Response-Schema) (preview 35) is published at https://schema.hiloenergie.com/json/v1/demandresponse.schema.json |
+| ![json schema](json-schema.png) | The [schema for demandresponse v1.1](Demand-Response-Schema) (release 37) is published at https://schema.hiloenergie.com/json/v1_1/demandresponse.schema.json |
+| ![json schema](json-schema.png) | The [schema for demandresponse v1](Demand-Response-Schema) (release 36) is published at https://schema.hiloenergie.com/json/v1/demandresponse.schema.json |
 | ![cloudevents](cloudevents.png) | The delivery envelope is defined by the CloudEvents 1.0 spec and is published at https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/formats/cloudevents.json |
 
 ## Messaging
@@ -171,7 +172,8 @@ config:
   layout: elk
 ---
 flowchart LR
-    start(((" "))) --> C("scheduled")
+    start(((" "))) --> B("advisory")
+    B --> C("scheduled")
     C --> H("amended") & F(((" ")))
     H --> H & F
     style start stroke:#000000,fill:#000000
@@ -200,17 +202,17 @@ flowchart LR
             -   \<env\> could be dev, qa, preprod, prod etc.
             -   \<partner\> identifies the specific integration
 
--   **specversion**: "1.0"
+-   **specversion**: "1.1"
 
 -   **type**
 
     -   This attribute signifies the phase of the Demand Response lifecycle and should be used to prime the appropriate parser for the incoming Cloud Event.
 
-        -   *com.hiloenergie.demand_response.event.advisory (Not supported yet)*
+        -   *com.hiloenergie.demand_response.event.advisory*
 
             -   uses **data, datacontenttype, dataschema** with embedded JSON
 
-            -   Advises subscribers that one or more Demand Response events will be scheduled in the next 24 hours. The data includes specifics on the planned events. Subscribers may use this time to prepare infrastructure for scaling, notify downstream customers etc.
+            -   Advises subscribers that one or more Demand Response events might be scheduled by the specified start time. The data includes specifics on the planned events. Subscribers may use this time to inform customer support, prepare infrastructure for scaling, notify downstream customers etc.
 
         -   com.hiloenergie.demand_response.event.scheduled
 
@@ -304,7 +306,7 @@ If the message is of type [scheduled]{.ul} or [amended]{.ul} with subtype plansU
 
         -   The zip file is a flat structure containing one or more json files named in the format: "\<partnername\>-deviceplan-\<normalized-deviceid\>.json"
 
-        -   The zip file itself is named in the format: "plans-\<local-time-without-offset\>.zip
+        -   The zip file itself is named in the format (the timestamp is UTC): "plans-1969-10-05T10:55:00.zip
 
         -   A manifest file will be included with the name "\<partnername\>-manifest.json" *(Not supported yet)*
 
@@ -314,13 +316,11 @@ If the message is of type [scheduled]{.ul} or [amended]{.ul} with subtype plansU
 
 This is an example flow of a scheduled Demand Response event from the Hilo Energie 2.0 DR API. This consists of a sequence of CloudEvents messages encoded using JSON:
 
--   Advisory (Not supported yet)
-
 -   **Scheduled**
 
 ```json
 {
-    "specversion": "1.0",
+    "specversion": "1.1",
     "type": "com.hiloenergie.demand_response.event.scheduled",
     "source": "hilo-hiloconnect-prod--partner-evgt",
     "id": "1234-5678-9012-3456",
@@ -347,7 +347,7 @@ An amendment type of `deviceOptOut` will include an array of device identifier s
 
 ```json
 {
-    "specversion": "1.0",
+    "specversion": "1.1",
     "type": "com.hiloenergie.demand_response.event.amended",
     "source": "hilo-hiloconnect-prod--partner-evgt",
     "id": "1234-5678-9012-3456",
@@ -372,7 +372,7 @@ An amendment type of `plansUpdated` acts like the initial `scheduled` message, w
  
 ```json
 {
-    "specversion": "1.0",
+    "specversion": "1.1",
     "type": "com.hiloenergie.demand_response.event.amended",
     "source": "hilo-hiloconnect-prod--partner-evgt",
     "id": "1234-5678-9012-3456",
@@ -397,7 +397,7 @@ An amendment type of `plansUpdated` acts like the initial `scheduled` message, w
 
 ```json
 {
-    "specversion": "1.0",
+    "specversion": "1.1",
     "type": "com.hiloenergie.demand_response.event.started",
     "source": "hilo-hiloconnect-prod--partner-evgt",
     "id": "1234-5678-9012-3456",
@@ -418,7 +418,7 @@ An amendment type of `plansUpdated` acts like the initial `scheduled` message, w
 
 ```json
 {
-    "specversion": "1.0",
+    "specversion": "1.1",
     "type": "com.hiloenergie.demand_response.event.completed",
     "source": "hilo-hiloconnect-prod--partner-evgt",
     "id": "1234-5678-9012-3456",
