@@ -83,12 +83,17 @@ See [Telemetry Ingress](#telemetry-ingress)
 
 ##  Contents
 
+1. [Overview](#overview)
 1. [Subscribing to Demand Response Events](#subscribing-to-demand-response-events)
 1. [Sequence Diagram for Publishing Events](#sequence-diagram-for-publishing-events)
 1. [Demand Response High Level State Machine](#demand-response-high-level-state-machine)
 1. [Hilo Demand Response Cloud Event Format](#hilo-demand-response-cloudevents-format)
 1. [Required CE Attributes](#required-cloudevents-attributes)
 1. [Optional CE Attributes](#optional-cloudevents-attributes)
+
+
+# Overview
+Hilo Connect provides a standardized way for partners to integrate with Hilo’s Demand Response (DR) platform. It uses **CloudEvents 1.0** for messaging and JSON schemas for payload validation. This documentation explains the event lifecycle, schema references, and integration steps.
 
 # Subscribing to Demand Response Events
 
@@ -202,7 +207,7 @@ flowchart LR
             -   \<env\> could be dev, qa, preprod, prod etc.
             -   \<partner\> identifies the specific integration
 
--   **specversion**: "1.1"
+-   **specversion**: "1.0"
 
 -   **type**
 
@@ -320,7 +325,7 @@ This is an example flow of a scheduled Demand Response event from the Hilo Energ
 
 ```json
 {
-    "specversion": "1.1",
+    "specversion": "1.0",
     "type": "com.hiloenergie.demand_response.event.scheduled",
     "source": "hilo-hiloconnect-prod--partner-evgt",
     "id": "1234-5678-9012-3456",
@@ -347,7 +352,7 @@ An amendment type of `deviceOptOut` will include an array of device identifier s
 
 ```json
 {
-    "specversion": "1.1",
+    "specversion": "1.0",
     "type": "com.hiloenergie.demand_response.event.amended",
     "source": "hilo-hiloconnect-prod--partner-evgt",
     "id": "1234-5678-9012-3456",
@@ -372,7 +377,7 @@ An amendment type of `plansUpdated` acts like the initial `scheduled` message, w
  
 ```json
 {
-    "specversion": "1.1",
+    "specversion": "1.0",
     "type": "com.hiloenergie.demand_response.event.amended",
     "source": "hilo-hiloconnect-prod--partner-evgt",
     "id": "1234-5678-9012-3456",
@@ -397,7 +402,7 @@ An amendment type of `plansUpdated` acts like the initial `scheduled` message, w
 
 ```json
 {
-    "specversion": "1.1",
+    "specversion": "1.0",
     "type": "com.hiloenergie.demand_response.event.started",
     "source": "hilo-hiloconnect-prod--partner-evgt",
     "id": "1234-5678-9012-3456",
@@ -418,7 +423,7 @@ An amendment type of `plansUpdated` acts like the initial `scheduled` message, w
 
 ```json
 {
-    "specversion": "1.1",
+    "specversion": "1.0",
     "type": "com.hiloenergie.demand_response.event.completed",
     "source": "hilo-hiloconnect-prod--partner-evgt",
     "id": "1234-5678-9012-3456",
